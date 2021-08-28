@@ -1,21 +1,28 @@
-Sugestão: Use a extensão LaTeX para o Codium
+# Regimento interno LibreCode
 
-Sugestão: Criar Makefile com 2 ações: make e clean
+A última versão do PDF pode ser baixada [aqui](https://gitlab.com/librecodecoop/regimento-interno/-/jobs/artifacts/master/file/regimento.pdf?job=build)
 
-```bash
-apt install texlive-fonts-extra
+## Jobs
 
-wget http://mirrors.ctan.org/macros/latex/contrib/mwcls.zip -O mwcls.zip
-unzip mwcls.zip
-rm mwcls.zip
-cd mwcls
-latex mwcls.ins
-cd ../
-ln -s mwcls/mwbk10.clo .
-ln -s mwcls/mwbk.cls .
+Os jobs são executados automaticamente a cada build de acordo com o arquivo [`.gitlab-ci.yml`](.gitlab-ci.yml)
 
-wget http://mirrors.ctan.org/macros/latex/contrib/br-lex.zip -O br-lex.zip
-unzip br-lex.zip
-rm br-lex.zip
-ln -s br-lex/br-lex.cls .
+## Gerar o PDF usando Docker
+
 ```
+docker build . -t latex
+docker run -it --rm -v $PWD:/latex latex sh -c "make"
+```
+
+## Gerar o PDF usando docker-compose
+
+```
+docker-compose up
+```
+
+## Gerar o PDF local
+
+Instale as dependências que estão descritas no Makefile ou no Dockerfile e depois execute o comando [make](Makefile) na raiz do estatuto.
+
+## Edição local
+
+Sugestão: Use a extensão LaTeX para o Codium

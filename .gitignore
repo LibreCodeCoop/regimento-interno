@@ -3,8 +3,10 @@
 *.fls
 *.log
 *.out
+*.ins
+*.pdf
 *.synctex.gz
-/*.pdf
+/estatuto.pdf
 
 # mwcls - https://www.ctan.org/pkg/mwcls
 /mwcls/
