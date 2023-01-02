@@ -21,7 +21,7 @@ docker-compose up
 
 ## Gerar o PDF local
 
-Instale as dependências que estão descritas no Makefile ou no Dockerfile e depois execute o comando [make](Makefile) na raiz do estatuto.
+Instale as dependências que estão descritas no Makefile ou no Dockerfile e depois execute o comando [make](Makefile) na raiz do projeto.
 
 ## Edição local
 
