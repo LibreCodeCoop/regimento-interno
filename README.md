@@ -1,28 +1,7 @@
-# Regimento interno LibreCode
+# Regimento Interno da LibreCode
 
-A última versão do PDF pode ser baixada [aqui](https://gitlab.com/librecodecoop/regimento-interno/-/jobs/artifacts/master/file/regimento.pdf?job=build)
+O Regimento Interno complementa o Estatuto Social e estabelece procedimentos de funcionamento da cooperativa.
 
-## Jobs
+## [Baixar o Regimento Interno em PDF](https://github.com/LibreCodeCoop/regimento-interno/releases/latest/download/regimento.pdf)
 
-Os jobs são executados automaticamente a cada build de acordo com o arquivo [`.gitlab-ci.yml`](.gitlab-ci.yml)
-
-## Gerar o PDF usando Docker
-
-```
-docker build . -t latex
-docker run -it --rm -v $PWD:/latex latex sh -c "make"
-```
-
-## Gerar o PDF usando docker-compose
-
-```
-docker-compose up
-```
-
-## Gerar o PDF local
-
-Instale as dependências que estão descritas no Makefile ou no Dockerfile e depois execute o comando [make](Makefile) na raiz do projeto.
-
-## Edição local
-
-Sugestão: Use a extensão LaTeX para o Codium
+Consulte também o [histórico de versões publicadas](https://github.com/LibreCodeCoop/regimento-interno/releases) e o [Estatuto Social](https://github.com/LibreCodeCoop/estatuto/releases/latest/download/estatuto.pdf).

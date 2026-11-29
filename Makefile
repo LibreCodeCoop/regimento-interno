@@ -1,29 +1,18 @@
-# Dependencies:
-# * build-essential (make)
-# * texlive-fonts-extra
-# * texlive-lang-portuguese
-# * wget
+.PHONY: all build check clean
 
-current_dir = $(shell pwd)
+all: check
 
-all: clean setup build
-
-setup:
-	wget http://mirrors.ctan.org/macros/latex/contrib/mwcls.zip -O mwcls.zip; \
-	unzip mwcls.zip; \
-	rm mwcls.zip; \
-	cd mwcls ; latex mwcls.ins ; cd -; \
-	ln -s mwcls/mwbk10.clo .; \
-	ln -s mwcls/mwbk.cls .; \
-	ln -s mwcls/mwbk.ins .; \
-	wget http://mirrors.ctan.org/macros/latex/contrib/br-lex.zip -O br-lex.zip; \
-	unzip br-lex.zip; \
-	rm br-lex.zip; \
-	ln -s br-lex/br-lex.cls .
-
+# Packages are provided by TeX Live (see Dockerfile).
 build:
-	pdflatex -synctex=1 -interaction=nonstopmode -file-line-error -recorder -output-directory=$(current_dir) $(current_dir)/estatuto.tex
-	pdflatex -synctex=1 -interaction=nonstopmode -file-line-error -recorder -output-directory=$(current_dir) $(current_dir)/estatuto.tex
+	latexmk -pdf -Werror -halt-on-error -interaction=nonstopmode -file-line-error regimento.tex
+
+check: build
+	test -s regimento.pdf
+	test -s regimento.log
+	@if grep -E 'Overfull \\[hv]box' regimento.log; then echo "Avisos de formatação a revisar no PDF"; fi
+	pdfinfo regimento.pdf
+	pdftotext regimento.pdf - | grep -q 'Regimento Interno'
 
 clean:
-	rm -rf br-lex* mw* *.pdf *.aux *.fls *.log *.out *.gz *latexmk
+	latexmk -C regimento.tex
+	rm -f regimento.synctex.gz
