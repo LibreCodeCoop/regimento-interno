@@ -6,6 +6,7 @@ Este é o repositório público do Regimento Interno da LibreCode. A fonte edit�
 
 - Preserve a redação, a estrutura, a numeração e as referências do documento aprovado. Alterações normativas devem ser propostas em PR e submetidas à aprovação competente antes da publicação; em caso de dúvida, solicite revisão humana.
 - Confira a compatibilidade do Regimento com o Estatuto Social vigente e a legislação aplicável. Não interprete uma alteração no Git como aprovação pela cooperativa.
+- O Estatuto Social é a fonte das competências, dos direitos e deveres, dos quóruns, dos mandatos e dos critérios de elegibilidade. Evite reproduzir regras estatutárias no Regimento; remeta ao Estatuto e detalhe apenas procedimentos e disposições complementares compatíveis. Ao remover ou ajustar disposições, indique a regra superior correspondente e preserve as regras operacionais que não forem incompatíveis.
 - Use os comandos e contadores da classe br-lex; mantenha referências internas dinâmicas com rótulos semânticos.
 - Não publique documentos internos, dados pessoais ou credenciais.
 
